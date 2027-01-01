@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ivan Ladislao Condori Tinta: software de cálculo estructural</title>
+<meta name="description" content="Programas de Ivan Ladislao Condori Tinta para calcular edificios, puentes y muros de contención.">
+<meta property="og:title" content="Ivan Ladislao Condori Tinta">
+<meta property="og:description" content="Programas para calcular edificios, puentes y muros de contención.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fuentes/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="pagina.js"></script>
+</head>
+<body>
+<nav class="ancho" aria-label="Proyectos">
+  <a href="#edificios">Edificios</a>
+  <a href="#puentes">Puentes</a>
+  <a href="#muros">Muros</a>
+  <a href="#hierrofit">HierroFit</a>
+  <a href="#github">GitHub</a>
+</nav>
+
+<main>
+<header class="portada ancho">
+  <h1>Ivan Ladislao Condori Tinta</h1>
+  <p class="lema">Programo herramientas para calcular edificios, puentes y muros de contención.</p>
+  <svg id="viga" aria-hidden="true" focusable="false">
+    <path id="apoyos"/><path id="momento"/><path id="eje"/><path id="tablero"/>
+    <g id="flecha"><path d="M-2.5 -52h5v38h7l-9.5 14l-9.5 -14h7z"/><text y="-60">100 kN</text></g>
+    <text id="marca-max" class="valor"/><text id="marca-min" class="valor"/>
+    <g id="cotas"></g>
+  </svg>
+  <input id="posicion" type="range" min="0" max="80" step="0.5" value="40">
+  <div class="control">
+    <label for="posicion">Mueve la carga sobre el puente</label>
+    <p id="lectura"></p>
+  </div>
+  <p class="nota">Viga continua de tres tramos. El momento flector se calcula en tu navegador con la ecuación de los tres momentos; la deformación está exagerada para que se vea.</p>
+</header>
+
+<div class="ancho"><svg class="separador" aria-hidden="true"><path class="sep-apoyos"/><path class="sep-viga"/></svg></div>
+
+<section id="edificios" class="pro ancho">
+  <div class="texto">
+    <h2>StructLab Pro</h2>
+    <div>
+      <p>Análisis sísmico de edificios en el navegador. Se define la geometría, el programa arma el modelo, lo calcula con OpenSees y verifica el resultado contra la norma.</p>
+      <p>Incluye análisis modal espectral, pushover y tiempo-historia, con espectros de la NBDS 2023 de Bolivia, la E.030 de Perú y ASCE 7. También diseña vigas, columnas, muros y zapatas de hormigón.</p>
+      <p class="tecnica">Next.js, React Three Fiber, FastAPI y OpenSeesPy</p>
+    </div>
+  </div>
+  <figure>
+    <img src="img/structlab-pro.webp" width="1900" height="1188" alt="Pantalla de StructLab Pro con un edificio de cinco plantas en 3D y su panel de resultados">
+    <figcaption>Edificio de ejemplo, de cinco plantas, ya calculado. El aviso rojo de la barra inferior indica que no cumple todas las verificaciones.</figcaption>
+  </figure>
+</section>
+
+<div class="ancho"><svg class="separador" aria-hidden="true"><path class="sep-apoyos"/><path class="sep-viga"/></svg></div>
+
+<section id="puentes" class="puentes ancho">
+  <div class="texto">
+    <h2>StructLab Puentes</h2>
+    <p>Análisis y diseño de puentes de losa sobre vigas, de hormigón armado o postensado, según AASHTO LRFD con carga viva HL-93.</p>
+    <p>Las cargas pasan de un elemento al siguiente: del tablero a la viga, de la viga a la pila y de la pila a la zapata. Al final entrega la memoria de cálculo en Word.</p>
+    <p class="tecnica">Python, Streamlit y OpenSeesPy</p>
+  </div>
+  <figure>
+    <img src="img/structlab-puentes.webp" width="1690" height="830" loading="lazy" alt="Diagramas de momento y cortante de una viga de tres tramos en StructLab Puentes">
+    <figcaption>Los mismos tramos de 25, 30 y 25 m de la viga de arriba, aquí con las cargas permanentes del puente.</figcaption>
+  </figure>
+</section>
+
+<div class="ancho"><svg class="separador" aria-hidden="true"><path class="sep-apoyos"/><path class="sep-viga"/></svg></div>
+
+<section id="muros" class="muros ancho">
+  <figure>
+    <img src="img/muros.webp" width="870" height="800" loading="lazy" alt="Sección de un muro en voladizo con dos estratos, empuje del suelo y presiones de contacto">
+  </figure>
+  <div class="texto">
+    <h2>Muros de contención</h2>
+    <p>Seis tipos de muro: en voladizo, con contrafuertes, de gravedad, de gaviones, de pilotes y anclado. El dibujo se actualiza con cada dato.</p>
+    <p>Considera varios estratos, nivel freático, sobrecargas y sismo por Mononobe-Okabe. Revisa la estabilidad y diseña el acero según ACI 318.</p>
+    <p class="nota">Parte de Cantilever Concrete Retaining Wall Designer, de Felipe Cordero (licencia MIT), que amplié.</p>
+    <p class="tecnica">Python, Streamlit y Shapely</p>
+  </div>
+</section>
+
+<section id="hierrofit" class="hierro">
+  <div class="ancho">
+    <div class="telefonos">
+      <img src="img/hierrofit-inicio.webp" width="780" height="1688" loading="lazy" alt="Pantalla de inicio de HierroFit">
+      <img src="img/hierrofit-rutinas.webp" width="780" height="1688" loading="lazy" alt="Plantillas de rutinas en HierroFit">
+    </div>
+    <div class="texto">
+      <h2>HierroFit</h2>
+      <p>Un proyecto fuera de la ingeniería: una libreta de gimnasio para el teléfono. Guarda rutinas, series, pesos máximos y constancia.</p>
+      <p>No usa servidor. Los datos se quedan en el teléfono y las rutinas se comparten como un mensaje de texto. En Chrome para Android también lee el peso de una balanza Bluetooth compatible.</p>
+      <p class="tecnica">React, Vite y Capacitor</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="github" class="ancho">
+  <h2>GitHub</h2>
+  <a class="enlace" href="https://github.com/IVANSLASH">github.com/IVANSLASH</a>
+  <p>El código de estos programas es privado por ahora. Las capturas son de las aplicaciones en uso, con datos de ejemplo.</p>
+  <p class="nota" lang="en">I build structural engineering software: seismic analysis of buildings, AASHTO LRFD bridge design and retaining walls.</p>
+</footer>
+</body>
+</html>
